@@ -1,0 +1,6 @@
+[
+  {
+    "input": "aba\nba\n",
+    "output": "5\n"
+  }
+]

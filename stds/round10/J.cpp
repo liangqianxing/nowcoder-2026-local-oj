@@ -1,0 +1,79 @@
+#include <bits/stdc++.h>
+using namespace std;
+typedef pair <int, int> pii;
+
+const int N = 2e5 + 5;
+
+int n, m;
+vector <pii> e[N];
+pii edge[N];
+
+int DFN[N], low[N], dfscnt;
+int cnt[N], ans[N];
+vector <int> stk;
+
+void add_component (int last) {
+	vector <int> ver;
+	while (true) {
+		int id = stk.back();
+		stk.pop_back();
+		auto [x, y] = edge[id];
+		if (cnt[x] ++ == 0) ver.push_back(x);
+		if (cnt[y] ++ == 0) ver.push_back(y);
+		if (id == last) break;
+	}
+	for (auto x : ver) {
+		ans[x] += cnt[x] / 2;
+		cnt[x] = 0;
+	}
+}
+
+void tarjan (int x, int last) {
+	DFN[x] = low[x] = ++ dfscnt;
+	for (auto [d, id] : e[x]) {
+		if (id == last) continue;
+		if (!DFN[d]) {
+			stk.push_back(id);
+			tarjan(d, id);
+			low[x] = min(low[x], low[d]);
+			if (low[d] >= DFN[x])
+				add_component(id);
+		} else if (DFN[d] < DFN[x]) {
+			stk.push_back(id);
+			low[x] = min(low[x], DFN[d]);
+		}
+	}
+}
+
+void work () {
+	cin >> n >> m;
+	for (int i = 1; i <= n; i++) {
+		e[i].clear();
+		DFN[i] = low[i] = cnt[i] = ans[i] = 0;
+	}
+	dfscnt = 0;
+	stk.clear();
+
+	for (int i = 1; i <= m; i++) {
+		int x, y;
+		cin >> x >> y;
+		edge[i] = {x, y};
+		e[x].push_back({y, i});
+		e[y].push_back({x, i});
+	}
+
+	for (int i = 1; i <= n; i++)
+		if (!DFN[i])
+			tarjan(i, 0);
+
+	for (int i = 1; i <= n; i++)
+		cout << ans[i] << " \n"[i == n];
+}
+
+int main() {
+	ios::sync_with_stdio(false); cin.tie(0);
+	int T = 1;
+	cin >> T;
+	for (int ca = 1; ca <= T; ca ++)
+		work();
+}

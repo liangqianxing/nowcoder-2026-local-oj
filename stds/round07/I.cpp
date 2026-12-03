@@ -1,0 +1,45 @@
+#include<bits/stdc++.h>
+#define pb push_back
+using namespace std;
+const int maxn=2e5+5;
+vector<int> G[maxn],b[maxn],ans;
+int n,m;
+int a[maxn],id[maxn],col[maxn],Fa[maxn];
+bool hs[maxn],flag=1;
+queue<int> Q;
+void dfs(int u,int fa){
+    Fa[u]=fa;
+    for (auto v:G[u]){
+        if (v==fa) continue;
+        dfs(v,u); hs[u]=1;
+    }
+}
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(0);
+    cin >> n;
+    for (int i=1;i<n;i++){
+        int u,v; cin >> u >> v;
+        G[u].pb(v); G[v].pb(u);
+    }
+    dfs(1,0);
+    cin >> m;
+    for (int i=1;i<=m;i++){
+        int u,v; cin >> u >> v;
+        if (hs[v]) flag=0;
+        if (!v) Q.push(u); else b[v].pb(u),id[u]=v;
+    }
+    while (!Q.empty()){
+        int u=Q.front(); Q.pop();
+        int v=u; ans.pb(u);
+        while (v&&!col[v]) col[v]=u,v=Fa[v];
+        if (id[u]!=col[v]) flag=0;
+        for (auto v:b[u]) Q.push(v);
+    }
+    if (flag&&ans.size()==m){
+        cout << "YES" << endl;
+        for (auto x:ans) cout << x << " ";
+    } else {
+        cout << "NO" << endl;
+    }
+}

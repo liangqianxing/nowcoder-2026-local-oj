@@ -1,0 +1,6 @@
+[
+  {
+    "input": "3\nRounddoggggggggggggggggg\n6\nRounddogRounddo\n1\nabcdefgabcdegf\n2\n",
+    "output": "12\n8\n0\n"
+  }
+]

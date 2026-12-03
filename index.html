@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Local OJ — 2026 牛客多校本地刷题工作台</title>
+<style>
+  :root {
+    --bg: #090d16;
+    --surface: #111827;
+    --surface-2: #161f32;
+    --surface-3: #1e293b;
+    --border: rgba(148, 163, 184, 0.14);
+    --border-strong: rgba(148, 163, 184, 0.26);
+    --text: #f1f5f9;
+    --text-2: #cbd5e1;
+    --muted: #64748b;
+    --accent: #38bdf8;
+    --accent-2: #6366f1;
+    --ac: #22c55e;
+    --wa: #ef4444;
+    --tle: #f59e0b;
+    --re: #a855f7;
+    --ce: #fb923c;
+    --radius: 10px;
+    --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--sans); overflow: hidden; -webkit-font-smoothing: antialiased; }
+
+  /* Custom subtle scrollbars */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.22); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.4); }
+
+  /* Topbar */
+  .topbar {
+    background: rgba(17, 24, 39, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+  .topbar-row1 {
+    height: 48px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .brand-icon {
+    width: 24px; height: 24px; border-radius: 7px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; font-size: 13px;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+  }
+  .divider-v { width: 1px; height: 18px; background: var(--border-strong); }
+
+  .cur-pill {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 99px; padding: 4px 12px; font-size: 12px;
+    color: var(--text-2); max-width: 460px; overflow: hidden;
+  }
+  .cur-pill strong { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ac-chip {
+    background: rgba(56, 189, 248, 0.12); color: var(--accent);
+    padding: 1px 7px; border-radius: 99px; font-weight: 600; font-size: 11px; white-space: nowrap;
+  }
+  .progress-pill {
+    margin-left: auto; font-size: 12px; color: var(--muted);
+    display: flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .progress-pill b { color: var(--ac); font-weight: 700; }
+
+  /* Problem strip */
+  .topbar-row2 {
+    height: 42px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .topbar-row2::-webkit-scrollbar { display: none; }
+
+  .prob-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--surface-2);
+    color: var(--text-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .prob-btn:hover { background: var(--surface-3); border-color: var(--border-strong); color: var(--text); transform: translateY(-1px); }
+  .prob-btn .p-ac { font-size: 10px; font-weight: 500; color: var(--muted); font-family: var(--mono); }
+  .prob-btn .dot { width: 6px; height: 6px; border-radius: 50%; display: none; }
+  .prob-btn.status-ac { border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.08); }
+  .prob-btn.status-ac .dot { display: inline-block; background: var(--ac); box-shadow: 0 0 6px var(--ac); }
+  .prob-btn.status-todo { border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.08); }
+  .prob-btn.status-todo .dot { display: inline-block; background: var(--tle); }
+  .prob-btn.active {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(99, 102, 241, 0.22));
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+  }
+  .prob-btn.active .p-ac { color: #bae6fd; }
+
+  /* Workspace Split Pane */
+  .workspace {
+    height: calc(100vh - 91px);
+    display: flex;
+    padding: 10px;
+    gap: 0;
+    min-height: 0;
+  }
+  .pane-left {
+    width: 48%;
+    min-width: 320px;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .resizer {
+    width: 10px;
+    cursor: col-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .resizer::after {
+    content: "";
+    width: 3px;
+    height: 36px;
+    border-radius: 99px;
+    background: rgba(148, 163, 184, 0.22);
+    transition: all 0.15s;
+  }
+  .resizer:hover::after, .resizer.dragging::after {
+    height: 64px;
+    background: var(--accent);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+  }
+  .pane-right {
+    flex: 1;
+    min-width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+  }
+
+  /* Panel Headers & Segmented Controls */
+  .panel-header {
+    height: 42px;
+    padding: 0 12px;
+    background: rgba(22, 31, 50, 0.65);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .seg {
+    display: inline-flex;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .seg button {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .seg button:hover { color: var(--text-2); }
+  .seg button.active { background: var(--surface-3); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+
+  /* Controls */
+  select, input, textarea {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5px 9px;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  select:focus, input:focus, textarea:focus { border-color: var(--accent); }
+  .btn {
+    background: var(--surface-2);
+    color: var(--text-2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+  .btn:hover { background: var(--surface-3); color: var(--text); border-color: var(--border-strong); }
+  .btn-primary {
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    box-shadow: 0 2px 10px rgba(14, 165, 233, 0.3);
+  }
+  .btn-primary:hover { filter: brightness(1.08); transform: translateY(-0.5px); }
+  .btn-primary:disabled { opacity: 0.6; cursor: wait; transform: none; }
+  .btn-sm { padding: 3px 8px; font-size: 11px; }
+
+  /* PDF Frame */
+  .pdf-wrap { flex: 1; background: #1e293b; position: relative; min-height: 0; }
+  iframe.pdf-view { width: 100%; height: 100%; border: none; display: block; background: #fff; }
+
+  /* Editor Card & Console Card */
+  .editor-card {
+    flex: 1.15;
+    min-height: 200px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .code-area {
+    flex: 1;
+    width: 100%;
+    border: none;
+    border-radius: 0;
+    background: #0b1120;
+    color: #e2e8f0;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.55;
+    padding: 12px 14px;
+    resize: none;
+    tab-size: 4;
+  }
+  .code-area:focus { border: none; }
+
+  .console-card {
+    flex: 1;
+    min-height: 210px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .console-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Badges & Cases */
+  .badge {
+    display: inline-flex; align-items: center; padding: 2px 8px;
+    border-radius: 99px; font-weight: 700; font-size: 11px; letter-spacing: 0.02em;
+  }
+  .badge.AC { background: rgba(34, 197, 94, 0.16); color: var(--ac); border: 1px solid rgba(34, 197, 94, 0.3); }
+  .badge.WA { background: rgba(239, 68, 68, 0.16); color: var(--wa); border: 1px solid rgba(239, 68, 68, 0.3); }
+  .badge.TLE { background: rgba(245, 158, 11, 0.16); color: var(--tle); border: 1px solid rgba(245, 158, 11, 0.3); }
+  .badge.RE { background: rgba(168, 85, 247, 0.16); color: var(--re); border: 1px solid rgba(168, 85, 247, 0.3); }
+  .badge.CE, .badge.SE { background: rgba(251, 146, 60, 0.16); color: var(--ce); border: 1px solid rgba(251, 146, 60, 0.3); }
+
+  .case-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .between { justify-content: space-between; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .mono-ta { font-family: var(--mono); font-size: 12px; line-height: 1.45; width: 100%; resize: vertical; }
+  pre {
+    margin: 0; background: #050811; border: 1px solid rgba(148, 163, 184, 0.1);
+    padding: 8px 10px; border-radius: 6px; font-family: var(--mono);
+    font-size: 12px; line-height: 1.45; overflow-x: auto; white-space: pre-wrap; word-break: break-all;
+  }
+  .hidden { display: none !important; }
+  .toast {
+    position: fixed; bottom: 18px; right: 18px; z-index: 99;
+    background: var(--surface-3); color: var(--text); border: 1px solid var(--border-strong);
+    padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45); opacity: 0; transform: translateY(8px);
+    transition: all 0.2s ease; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-row1">
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <span>Local OJ</span>
+    </div>
+    <div class="divider-v"></div>
+    <select id="contestSel" onchange="selectContest(this.value)" style="font-weight:600;"></select>
+    <div class="cur-pill" id="curProbPill">
+      <strong id="curProbLabel">加载中...</strong>
+      <span class="ac-chip" id="curAcChip">AC 0</span>
+    </div>
+    <div class="progress-pill">
+      <span>补题进度</span>
+      <b id="progressCount">0 / 128</b>
+    </div>
+  </div>
+  <div class="topbar-row2" id="probBar"></div>
+</div>
+
+<div class="workspace" id="workspace">
+  <!-- Left: Statement / Editorial PDF -->
+  <div class="pane-left" id="paneLeft">
+    <div class="panel-header">
+      <div class="seg">
+        <button class="active" id="btnStmt" onclick="switchPdf('statement')">📄 中文题面</button>
+        <button id="btnEdit" onclick="switchPdf('editorial')">💡 官方题解</button>
+      </div>
+      <div class="row">
+        <button class="btn btn-sm" onclick="pushToCPH()" title="直接推送本题与样例到 VS Code CPH / CP Editor / CLion">🚀 推送到 IDE</button>
+        <button class="btn btn-sm" onclick="viewStd()">👀 标程源码</button>
+        <a class="btn btn-sm" id="openPdfLink" href="#" target="_blank">↗ 独立打开</a>
+      </div>
+    </div>
+    <div class="pdf-wrap">
+      <iframe id="pdfFrame" class="pdf-view" src=""></iframe>
+    </div>
+  </div>
+
+  <div class="resizer" id="resizer" title="左右拖动调节宽度"></div>
+
+  <!-- Right: Code Editor + Judge Console -->
+  <div class="pane-right">
+    <div class="editor-card">
+      <div class="panel-header">
+        <div class="row">
+          <select id="lang">
+            <option value="cpp20">C++20 (g++ -O2)</option>
+            <option value="cpp17">C++17 (g++ -O2)</option>
+            <option value="python3">Python 3</option>
+          </select>
+          <div class="row" style="gap:4px;">
+            <span class="muted">限时</span>
+            <input id="tl" type="number" value="2000" min="100" max="20000" style="width:68px;text-align:center;" />
+            <span class="muted">ms</span>
+          </div>
+          <select id="cmpMode">
+            <option value="ignore_trailing">忽略行尾空格</option>
+            <option value="tokens">按 Token 比对</option>
+          </select>
+        </div>
+        <div class="row">
+          <span class="muted" style="font-size:11px;">⌘+Enter</span>
+          <button class="btn btn-primary" id="runBtn" onclick="runJudge()">▶ 运行评测</button>
+        </div>
+      </div>
+      <textarea id="code" class="code-area" spellcheck="false" placeholder="在这里编写你的题解代码...">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    return 0;
+}
+</textarea>
+    </div>
+
+    <div class="console-card">
+      <div class="panel-header">
+        <div class="seg">
+          <button class="active" id="tabCases" onclick="switchJudgeTab('cases')">📋 样例评测</button>
+          <button id="tabStd" onclick="switchJudgeTab('std')">⚔️ 标程对拍</button>
+          <button id="tabNote" onclick="switchJudgeTab('note')">💾 补题记录</button>
+          <button id="tabResult" onclick="switchJudgeTab('result')">📊 评测结果 <span id="tabVerdict"></span></button>
+        </div>
+        <span id="summary" class="row"></span>
+      </div>
+
+      <div class="console-body">
+        <!-- Panel: Testcases -->
+        <div id="panelCases" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="row between">
+            <span class="muted">已自动加载本题官方样例，可直接修改或追加</span>
+            <button class="btn btn-sm" onclick="addCase()">+ 添加样例</button>
+          </div>
+          <div id="casesList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+
+        <!-- Panel: Stress Test with Official Std -->
+        <div id="panelStd" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="row between">
+            <span class="muted">绑定官方标程：<strong id="boundStd" style="color:var(--accent);font-family:var(--mono);"></strong></span>
+            <div class="row">
+              <span class="muted">随机组数</span>
+              <input id="genRounds" type="number" value="20" min="1" max="200" style="width:62px;text-align:center;" />
+            </div>
+          </div>
+          <div>
+            <div class="muted" style="margin-bottom:4px;">手动输入（多组用 <code>===</code> 分隔，已预填本题样例）：</div>
+            <textarea id="stdInputs" class="mono-ta" rows="2" placeholder="可选：粘贴自定义输入数据..."></textarea>
+          </div>
+          <div>
+            <div class="row between" style="margin-bottom:4px;">
+              <span class="muted">本题专属 Python 随机数据生成器：</span>
+              <div class="row" style="gap:4px;">
+                <button class="btn btn-sm" onclick="fillGen('array')">数组模板</button>
+                <button class="btn btn-sm" onclick="fillGen('tree')">树模板</button>
+                <button class="btn btn-sm" onclick="fillGen('str')">字符串模板</button>
+                <button class="btn btn-sm" onclick="fillGen('clear')">清空</button>
+              </div>
+            </div>
+            <textarea id="genCode" class="mono-ta" rows="6" placeholder="已自动加载本题专属生成器..."></textarea>
+          </div>
+        </div>
+
+        <!-- Panel: Upsolving Note -->
+        <div id="panelNote" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="row between">
+            <div class="row">
+              <span class="muted">补题状态</span>
+              <select id="recStatus">
+                <option value="ac">✅ 已补题 (AC)</option>
+                <option value="todo">📌 待复盘</option>
+                <option value="unsolved">⬜ 未完成</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="saveRecord()">💾 保存并同步 Obsidian</button>
+          </div>
+          <textarea id="recNote" class="mono-ta" rows="6" placeholder="记录本题思路、卡点、错因或关键转化..."></textarea>
+          <div class="muted" id="recSavedTip"></div>
+        </div>
+
+        <!-- Panel: Judge Results -->
+        <div id="panelResult" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+          <div id="resultArea" style="display:flex;flex-direction:column;gap:8px;">
+            <span class="muted">点击右上角「▶ 运行评测」或按 ⌘+Enter 查看评测结果</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let contests = [];
+let records = {};
+let curContest = null;
+let curProblem = null;
+let curPdfType = 'statement';
+let curJudgeTab = 'cases';
+let lastRunMode = 'cases';
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function curKey() {
+  if (!curContest || !curProblem) return '';
+  return `round${String(curContest.round).padStart(2, '0')}-${curProblem.id}`;
+}
+
+function updateProgress() {
+  const ac = Object.values(records).filter(r => r && r.status === 'ac').length;
+  const total = contests.reduce((s, c) => s + (c.problems ? c.problems.length : 0), 0) || 128;
+  document.getElementById('progressCount').textContent = `${ac} / ${total}`;
+}
+
+async function init() {
+  const [cRes, rRes] = await Promise.all([
+    fetch('/api/contests').then(r => r.json()),
+    fetch('/api/records').then(r => r.json()),
+  ]);
+  contests = cRes.contests || [];
+  records = rRes.records || {};
+  const sel = document.getElementById('contestSel');
+  sel.innerHTML = '';
+  contests.forEach((c, idx) => {
+    const opt = document.createElement('option');
+    opt.value = idx;
+    opt.textContent = c.title;
+    sel.appendChild(opt);
+  });
+  updateProgress();
+  if (contests.length) selectContest(0);
+}
+
+function renderProbBar() {
+  const bar = document.getElementById('probBar');
+  bar.innerHTML = '';
+  const rStr = String(curContest.round).padStart(2, '0');
+  (curContest.problems || []).forEach((p, pidx) => {
+    const btn = document.createElement('button');
+    const rec = records[`round${rStr}-${p.id}`];
+    const stClass = rec && rec.status === 'ac' ? ' status-ac' : (rec && rec.status === 'todo' ? ' status-todo' : '');
+    btn.className = 'prob-btn' + stClass + (curProblem && curProblem.id === p.id ? ' active' : '');
+    btn.innerHTML = `<span class="dot"></span><span>${p.id}</span><span class="p-ac">${p.ac ?? 0}</span>`;
+    btn.title = `${p.id}. ${p.title || ''} · 通过 ${p.ac ?? 0} 人`;
+    btn.onclick = () => selectProblem(pidx);
+    bar.appendChild(btn);
+  });
+}
+
+function selectContest(idx) {
+  curContest = contests[Number(idx)];
+  curProblem = null;
+  renderProbBar();
+  if (curContest.problems.length) selectProblem(0);
+}
+
+async function selectProblem(pidx) {
+  curProblem = curContest.problems[pidx];
+  renderProbBar();
+  const rStr = String(curContest.round).padStart(2, '0');
+  const titlePart = curProblem.title ? `. ${curProblem.title}` : '';
+  document.getElementById('curProbLabel').textContent = `第 ${rStr} 场 ${curProblem.id}${titlePart}`;
+  document.getElementById('curAcChip').textContent = `AC ${curProblem.ac ?? 0}`;
+  document.getElementById('boundStd').textContent = curProblem.std_rel;
+  switchPdf(curPdfType);
+
+  const rec = records[curKey()];
+  if (rec) {
+    if (rec.code) document.getElementById('code').value = rec.code;
+    if (rec.lang) document.getElementById('lang').value = rec.lang;
+    document.getElementById('recStatus').value = rec.status || 'ac';
+    document.getElementById('recNote').value = rec.note || '';
+    document.getElementById('recSavedTip').textContent = `上次保存：${rec.updated_at || ''}`;
+  } else {
+    document.getElementById('recStatus').value = 'ac';
+    document.getElementById('recNote').value = '';
+    document.getElementById('recSavedTip').textContent = '本题暂无补题记录';
+  }
+
+  const [res, genRes] = await Promise.all([
+    fetch(`/api/samples?round=${rStr}&pid=${curProblem.id}`).then(r => r.json()),
+    fetch(`/api/gen?round=${rStr}&pid=${curProblem.id}`).then(r => r.json()),
+  ]);
+  const list = document.getElementById('casesList');
+  list.innerHTML = '';
+  const samples = res.samples || [];
+  if (samples.length) {
+    samples.forEach(s => addCase(s.input, s.output));
+    document.getElementById('stdInputs').value = samples.map(s => s.input.trim()).join('\n===\n');
+  } else {
+    addCase('', '');
+    document.getElementById('stdInputs').value = '';
+  }
+  document.getElementById('genCode').value = genRes.gen_code || '';
+}
+
+function switchPdf(type) {
+  curPdfType = type;
+  document.getElementById('btnStmt').classList.toggle('active', type === 'statement');
+  document.getElementById('btnEdit').classList.toggle('active', type === 'editorial');
+  if (!curProblem) return;
+  const baseUrl = type === 'statement' ? curProblem.statement_url : curProblem.editorial_url;
+  document.getElementById('pdfFrame').src = `${baseUrl}?t=${Date.now()}`;
+  document.getElementById('openPdfLink').href = baseUrl;
+}
+
+function switchJudgeTab(t) {
+  curJudgeTab = t;
+  if (t === 'cases' || t === 'std') lastRunMode = t;
+  ['cases', 'std', 'note', 'result'].forEach(k => {
+    const cap = k[0].toUpperCase() + k.slice(1);
+    document.getElementById('tab' + cap).classList.toggle('active', t === k);
+    document.getElementById('panel' + cap).classList.toggle('hidden', t !== k);
+  });
+}
+
+function addCase(inp = '', out = '') {
+  const list = document.getElementById('casesList');
+  const idx = list.children.length + 1;
+  const div = document.createElement('div');
+  div.className = 'case-box';
+  div.innerHTML = `
+    <div class="row between">
+      <span class="muted" style="font-weight:600;">样例 #${idx}</span>
+      <button class="btn btn-sm" onclick="this.closest('.case-box').remove()">删除</button>
+    </div>
+    <div class="case-grid">
+      <textarea class="mono-ta tc-in" rows="3" placeholder="输入 (stdin)">${inp}</textarea>
+      <textarea class="mono-ta tc-out" rows="3" placeholder="期望输出 (stdout)">${out}</textarea>
+    </div>`;
+  list.appendChild(div);
+}
+
+function fillGen(kind) {
+  const templates = {
+    array: `import random\nT = 3\nprint(T)\nfor _ in range(T):\n    n = random.randint(1, 10)\n    print(n)\n    print(*[random.randint(1, 20) for _ in range(n)])\n`,
+    tree: `import random\nn = random.randint(2, 10)\nprint(n)\nfor i in range(2, n + 1):\n    print(random.randint(1, i - 1), i)\n`,
+    str: `import random, string\nn = random.randint(1, 10)\nprint(n)\nfor _ in range(n):\n    L = random.randint(4, 10)\n    print(''.join(random.choices(string.ascii_lowercase, k=L)))\n`,
+    clear: '',
+  };
+  document.getElementById('genCode').value = templates[kind] ?? '';
+}
+
+async function saveRecord() {
+  const key = curKey();
+  if (!key) return;
+  const payload = {
+    key,
+    title: curProblem.title || '',
+    status: document.getElementById('recStatus').value,
+    lang: document.getElementById('lang').value,
+    code: document.getElementById('code').value,
+    note: document.getElementById('recNote').value,
+  };
+  const res = await fetch('/api/records', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  }).then(r => r.json());
+  if (res.ok) {
+    records = res.records || records;
+    renderProbBar();
+    updateProgress();
+    document.getElementById('recSavedTip').textContent = `已保存并同步到 Obsidian（${res.record.updated_at}）`;
+    showToast('✅ 补题记录已保存并同步到 Obsidian');
+  }
+}
+
+async function pushToCPH() {
+  if (!curContest || !curProblem) return;
+  const tests = Array.from(document.querySelectorAll('#casesList .case-box')).map(box => ({
+    input: box.querySelector('.tc-in').value,
+    output: box.querySelector('.tc-out').value,
+  })).filter(t => t.input.trim() || t.output.trim());
+  const rStr = String(curContest.round).padStart(2, '0');
+  const contestId = 133875 + Number(curContest.round);
+  const probName = `R${rStr}-${curProblem.id}${curProblem.title ? ' ' + curProblem.title : ''}`;
+  const probUrl = `https://ac.nowcoder.com/acm/contest/${contestId}/${curProblem.id}`;
+  const res = await fetch('/api/push_cph', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: probName,
+      group: curContest.title,
+      url: probUrl,
+      timeLimit: Number(document.getElementById('tl').value) || 2000,
+      tests,
+    }),
+  }).then(r => r.json());
+  if (res.ok) {
+    showToast(`🚀 已推送到 IDE（端口 ${res.ports.join(', ')}）`);
+  } else {
+    showToast('⚠️ ' + (res.error || '推送失败'));
+  }
+}
+
+async function viewStd() {
+  if (!curProblem) return;
+  const res = await fetch('/api/std_code?rel=' + encodeURIComponent(curProblem.std_rel)).then(r => r.json());
+  const win = window.open('', '_blank', 'width=860,height=680');
+  win.document.write('<title>' + curProblem.std_rel + '</title><pre style="background:#090d16;color:#e2e8f0;padding:18px;margin:0;font-family:JetBrains Mono,Menlo,monospace;font-size:13px;line-height:1.55;white-space:pre-wrap;">' +
+    (res.code || res.error || '').replace(/</g, '&lt;') + '</pre>');
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function renderResult(data) {
+  document.getElementById('summary').innerHTML = `<span class="badge ${data.verdict}">${data.verdict}</span><span class="muted">${data.max_time_ms || 0} ms</span>`;
+  document.getElementById('tabVerdict').innerHTML = `<span class="badge ${data.verdict}" style="margin-left:4px;padding:0 6px;">${data.verdict}</span>`;
+  const area = document.getElementById('resultArea');
+  area.innerHTML = '';
+  if (data.compile_error) {
+    area.innerHTML = `<pre style="color:#fb923c;">${esc(data.compile_error)}</pre>`;
+    switchJudgeTab('result');
+    return;
+  }
+  (data.cases || []).forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'case-box';
+    let detail = '';
+    if (c.verdict !== 'AC') {
+      detail = `
+        <div class="muted">输入:</div><pre>${esc(c.input)}</pre>
+        <div class="case-grid">
+          <div><div class="muted" style="margin-bottom:3px;">期望输出:</div><pre>${esc(c.expected)}</pre></div>
+          <div><div class="muted" style="margin-bottom:3px;">实际输出:</div><pre>${esc(c.actual)}</pre></div>
+        </div>
+        ${c.stderr ? `<div class="muted">stderr:</div><pre style="color:#f87171;">${esc(c.stderr)}</pre>` : ''}
+        ${c.diff ? `<div class="muted">Diff:</div><pre>${esc(c.diff)}</pre>` : ''}`;
+    }
+    div.innerHTML = `
+      <div class="row between">
+        <span style="font-size:12px;font-weight:600;">Case #${c.case} <span class="badge ${c.verdict}" style="margin-left:4px;">${c.verdict}</span></span>
+        <span class="muted" style="font-family:var(--mono);">${c.time_ms} ms</span>
+      </div>${detail}`;
+    area.appendChild(div);
+  });
+  switchJudgeTab('result');
+}
+
+async function runJudge() {
+  const btn = document.getElementById('runBtn');
+  btn.disabled = true;
+  btn.textContent = '评测中...';
+  try {
+    const mode = (curJudgeTab === 'std' || (curJudgeTab === 'result' && lastRunMode === 'std')) ? 'std' : 'cases';
+    const payload = {
+      code: document.getElementById('code').value,
+      lang: document.getElementById('lang').value,
+      time_limit_ms: Number(document.getElementById('tl').value) || 2000,
+      compare_mode: document.getElementById('cmpMode').value,
+    };
+    let url = '/api/judge/cases';
+    if (mode === 'cases') {
+      payload.testcases = Array.from(document.querySelectorAll('#casesList .case-box')).map(box => ({
+        input: box.querySelector('.tc-in').value,
+        output: box.querySelector('.tc-out').value,
+      }));
+    } else {
+      url = '/api/judge/std';
+      payload.std_rel = curProblem ? curProblem.std_rel : '';
+      const rawIn = document.getElementById('stdInputs').value;
+      payload.inputs = rawIn.trim() ? rawIn.split(/\n===\n/) : [];
+      payload.gen_code = document.getElementById('genCode').value;
+      payload.gen_rounds = Number(document.getElementById('genRounds').value) || 20;
+    }
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }).then(r => r.json());
+    renderResult(res);
+  } catch (e) {
+    document.getElementById('resultArea').innerHTML = `<pre style="color:#ef4444;">请求失败: ${esc(e)}</pre>`;
+    switchJudgeTab('result');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '▶ 运行评测';
+  }
+}
+
+// Editor UX: Tab indent + Cmd/Ctrl+Enter to run
+document.getElementById('code').addEventListener('keydown', e => {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const ta = e.target, s = ta.selectionStart, end = ta.selectionEnd;
+    ta.value = ta.value.substring(0, s) + '    ' + ta.value.substring(end);
+    ta.selectionStart = ta.selectionEnd = s + 4;
+  } else if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+    e.preventDefault();
+    runJudge();
+  }
+});
+
+// Resizable split pane
+(function initResizer() {
+  const resizer = document.getElementById('resizer');
+  const left = document.getElementById('paneLeft');
+  const ws = document.getElementById('workspace');
+  const iframe = document.getElementById('pdfFrame');
+  let dragging = false;
+  resizer.addEventListener('mousedown', () => {
+    dragging = true;
+    resizer.classList.add('dragging');
+    iframe.style.pointerEvents = 'none';
+  });
+  window.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const rect = ws.getBoundingClientRect();
+    const pct = Math.min(72, Math.max(25, ((e.clientX - rect.left) / rect.width) * 100));
+    left.style.width = pct + '%';
+  });
+  window.addEventListener('mouseup', () => {
+    if (!dragging) return;
+    dragging = false;
+    resizer.classList.remove('dragging');
+    iframe.style.pointerEvents = '';
+  });
+})();
+
+init();
+</script>
+</body>
+</html>

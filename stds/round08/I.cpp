@@ -1,0 +1,48 @@
+#include <bits/stdc++.h>
+using i64 = long long;
+
+void solve() {
+    int n;
+    i64 m;
+    std::cin >> n >> m;
+
+    std::vector<i64> a(2 * n + 1);
+    for (int i = 1; i <= 2 * n; ++i) {
+        std::cin >> a[i];
+    }
+
+    i64 min_higher = 0;
+    i64 max_higher = 0;
+    i64 low_score = a[1];
+    i64 high_score = a[1] + m;
+
+    if (a[2] > high_score) ++min_higher;
+    if (a[2] + m > low_score) ++max_higher;
+
+    for (int i = 3; i <= 2 * n; i += 2) {
+        i64 x = a[i];
+        i64 y = a[i + 1];
+
+        if (x > high_score && y > high_score) {
+            min_higher += 2;
+        } else if (x > high_score || y > high_score || x + y + m > 2 * high_score) {
+            ++min_higher;
+        }
+
+        if (x + m > low_score && y + m > low_score && x + y + m > 2 * low_score) {
+            max_higher += 2;
+        } else if (x + m > low_score || y + m > low_score) {
+            ++max_higher;
+        }
+    }
+
+    std::cout << min_higher << ' ' << max_higher << '\n';
+}
+
+int main() {
+    std::cin.tie(nullptr)->sync_with_stdio(false);
+    int T = 1;
+    std::cin >> T;
+    while (T--) solve();
+    return 0;
+}

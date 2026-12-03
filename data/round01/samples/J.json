@@ -1,0 +1,6 @@
+[
+  {
+    "input": "3\nAS KH KD AC AH KS KC AD\n2D 3C 3D 2C AH QH JH 2H\n4C 6H KH 9H 5H 6C 7H 9S\n",
+    "output": "PaiMeiYouWenTi\nWoYaoYanPai\nGeiWoCaPiXie\n"
+  }
+]

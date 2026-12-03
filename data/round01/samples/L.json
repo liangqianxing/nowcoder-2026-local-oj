@@ -1,0 +1,6 @@
+[
+  {
+    "input": "8 2\nabbabaab\n3 -1 4 -1 5 -9 2 -6\nbab\naa\n",
+    "output": "10 13\n3 998244301\n"
+  }
+]

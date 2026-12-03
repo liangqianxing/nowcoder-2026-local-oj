@@ -1,0 +1,918 @@
+{
+  "round01": {
+    "A": {
+      "title": "2090 Virus",
+      "ac": 1582,
+      "submit_persons": 1583,
+      "submits": 1965,
+      "contest_id": 133876
+    },
+    "B": {
+      "title": "Cast off as Cast",
+      "ac": 5,
+      "submit_persons": 23,
+      "submits": 57,
+      "contest_id": 133876
+    },
+    "C": {
+      "title": "Fish Eating",
+      "ac": 260,
+      "submit_persons": 398,
+      "submits": 1015,
+      "contest_id": 133876
+    },
+    "D": {
+      "title": "Something Different",
+      "ac": 36,
+      "submit_persons": 73,
+      "submits": 164,
+      "contest_id": 133876
+    },
+    "E": {
+      "title": "Permutation Evaluation",
+      "ac": 1578,
+      "submit_persons": 1579,
+      "submits": 2234,
+      "contest_id": 133876
+    },
+    "F": {
+      "title": "Permutation Generation",
+      "ac": 1135,
+      "submit_persons": 1413,
+      "submits": 4270,
+      "contest_id": 133876
+    },
+    "G": {
+      "title": "Precision Error?!",
+      "ac": 419,
+      "submit_persons": 547,
+      "submits": 1301,
+      "contest_id": 133876
+    },
+    "H": {
+      "title": "Rock-Paper-Scissors Master",
+      "ac": 112,
+      "submit_persons": 127,
+      "submits": 206,
+      "contest_id": 133876
+    },
+    "I": {
+      "title": "Combination of Two Nice Problems",
+      "ac": 24,
+      "submit_persons": 32,
+      "submits": 87,
+      "contest_id": 133876
+    },
+    "J": {
+      "title": "Show Hand",
+      "ac": 361,
+      "submit_persons": 582,
+      "submits": 2288,
+      "contest_id": 133876
+    },
+    "K": {
+      "title": "Geometry Textbook",
+      "ac": 6,
+      "submit_persons": 21,
+      "submits": 48,
+      "contest_id": 133876
+    },
+    "L": {
+      "title": "Substrings of Substrings",
+      "ac": 51,
+      "submit_persons": 111,
+      "submits": 503,
+      "contest_id": 133876
+    }
+  },
+  "round02": {
+    "A": {
+      "title": "Annoying Traffic",
+      "ac": 36,
+      "submit_persons": 54,
+      "submits": 91,
+      "contest_id": 133877
+    },
+    "B": {
+      "title": "Bitwise Maximization",
+      "ac": 1023,
+      "submit_persons": 1413,
+      "submits": 5554,
+      "contest_id": 133877
+    },
+    "C": {
+      "title": "Competition: Winning Streaks",
+      "ac": 59,
+      "submit_persons": 306,
+      "submits": 1191,
+      "contest_id": 133877
+    },
+    "D": {
+      "title": "Delivering Newspapers",
+      "ac": 4,
+      "submit_persons": 11,
+      "submits": 12,
+      "contest_id": 133877
+    },
+    "E": {
+      "title": "Easy Puzzle",
+      "ac": 13,
+      "submit_persons": 42,
+      "submits": 114,
+      "contest_id": 133877
+    },
+    "F": {
+      "title": "Fabulous Tree",
+      "ac": 142,
+      "submit_persons": 195,
+      "submits": 449,
+      "contest_id": 133877
+    },
+    "G": {
+      "title": "GCD Graph",
+      "ac": 585,
+      "submit_persons": 1133,
+      "submits": 5374,
+      "contest_id": 133877
+    },
+    "H": {
+      "title": "Hyperspace Pairing",
+      "ac": 82,
+      "submit_persons": 129,
+      "submits": 311,
+      "contest_id": 133877
+    },
+    "I": {
+      "title": "Imperfect Dot Sums and Cross Sums",
+      "ac": 7,
+      "submit_persons": 31,
+      "submits": 152,
+      "contest_id": 133877
+    },
+    "J": {
+      "title": "Just Round It",
+      "ac": 3,
+      "submit_persons": 16,
+      "submits": 31,
+      "contest_id": 133877
+    },
+    "K": {
+      "title": "Kindergarten",
+      "ac": 56,
+      "submit_persons": 81,
+      "submits": 318,
+      "contest_id": 133877
+    },
+    "L": {
+      "title": "Lazy Shuffling",
+      "ac": 283,
+      "submit_persons": 360,
+      "submits": 807,
+      "contest_id": 133877
+    },
+    "M": {
+      "title": "Maybe Connected",
+      "ac": 1607,
+      "submit_persons": 1610,
+      "submits": 2297,
+      "contest_id": 133877
+    },
+    "N": {
+      "title": "Narrow to Median",
+      "ac": 1449,
+      "submit_persons": 1553,
+      "submits": 4427,
+      "contest_id": 133877
+    }
+  },
+  "round03": {
+    "A": {
+      "title": "Bitmask",
+      "ac": 1033,
+      "submit_persons": 1205,
+      "submits": 1891,
+      "contest_id": 133878
+    },
+    "B": {
+      "title": "Buy One More",
+      "ac": 620,
+      "submit_persons": 886,
+      "submits": 2452,
+      "contest_id": 133878
+    },
+    "C": {
+      "title": "Cakeshop",
+      "ac": 3,
+      "submit_persons": 9,
+      "submits": 11,
+      "contest_id": 133878
+    },
+    "D": {
+      "title": "Longest Run of Ones",
+      "ac": 10,
+      "submit_persons": 19,
+      "submits": 58,
+      "contest_id": 133878
+    },
+    "E": {
+      "title": "Minesweeper",
+      "ac": 15,
+      "submit_persons": 23,
+      "submits": 27,
+      "contest_id": 133878
+    },
+    "F": {
+      "title": "Not Aqre 2",
+      "ac": 296,
+      "submit_persons": 564,
+      "submits": 1493,
+      "contest_id": 133878
+    },
+    "G": {
+      "title": "Matrix Marking",
+      "ac": 296,
+      "submit_persons": 443,
+      "submits": 1271,
+      "contest_id": 133878
+    },
+    "H": {
+      "title": "Season",
+      "ac": 6,
+      "submit_persons": 17,
+      "submits": 41,
+      "contest_id": 133878
+    },
+    "I": {
+      "title": "Swap master",
+      "ac": 92,
+      "submit_persons": 163,
+      "submits": 545,
+      "contest_id": 133878
+    },
+    "J": {
+      "title": "Tree.zip",
+      "ac": 196,
+      "submit_persons": 278,
+      "submits": 746,
+      "contest_id": 133878
+    },
+    "K": {
+      "title": "Turn-by-Turn Navigation",
+      "ac": 1563,
+      "submit_persons": 1587,
+      "submits": 3190,
+      "contest_id": 133878
+    },
+    "L": {
+      "title": "Uphill Duel",
+      "ac": 1414,
+      "submit_persons": 1484,
+      "submits": 3089,
+      "contest_id": 133878
+    },
+    "M": {
+      "title": "Wanderer",
+      "ac": 46,
+      "submit_persons": 57,
+      "submits": 104,
+      "contest_id": 133878
+    }
+  },
+  "round04": {
+    "A": {
+      "title": "Sixteen",
+      "ac": 8,
+      "submit_persons": 45,
+      "submits": 73,
+      "contest_id": 133879
+    },
+    "B": {
+      "title": "Quadratic Residue",
+      "ac": 933,
+      "submit_persons": 1139,
+      "submits": 3501,
+      "contest_id": 133879
+    },
+    "C": {
+      "title": "Retest Queue",
+      "ac": 398,
+      "submit_persons": 563,
+      "submits": 1207,
+      "contest_id": 133879
+    },
+    "D": {
+      "title": "The Game",
+      "ac": 561,
+      "submit_persons": 972,
+      "submits": 3071,
+      "contest_id": 133879
+    },
+    "E": {
+      "title": "DPRS",
+      "ac": 38,
+      "submit_persons": 46,
+      "submits": 71,
+      "contest_id": 133879
+    },
+    "F": {
+      "title": "23 Subsequences",
+      "ac": 167,
+      "submit_persons": 251,
+      "submits": 1093,
+      "contest_id": 133879
+    },
+    "G": {
+      "title": "Fading Memories",
+      "ac": 3,
+      "submit_persons": 9,
+      "submits": 12,
+      "contest_id": 133879
+    },
+    "H": {
+      "title": "String",
+      "ac": 14,
+      "submit_persons": 37,
+      "submits": 114,
+      "contest_id": 133879
+    },
+    "I": {
+      "title": "Rounddog II",
+      "ac": 1298,
+      "submit_persons": 1366,
+      "submits": 3678,
+      "contest_id": 133879
+    },
+    "J": {
+      "title": "Walk",
+      "ac": 12,
+      "submit_persons": 17,
+      "submits": 38,
+      "contest_id": 133879
+    },
+    "K": {
+      "title": "Decomposition Trees",
+      "ac": 53,
+      "submit_persons": 58,
+      "submits": 95,
+      "contest_id": 133879
+    },
+    "L": {
+      "title": "Geometry",
+      "ac": 0,
+      "submit_persons": 10,
+      "submits": 19,
+      "contest_id": 133879
+    }
+  },
+  "round05": {
+    "A": {
+      "title": "Echo Prefixes",
+      "ac": 38,
+      "submit_persons": 64,
+      "submits": 146,
+      "contest_id": 133880
+    },
+    "B": {
+      "title": "Enlarged Badge",
+      "ac": 102,
+      "submit_persons": 137,
+      "submits": 467,
+      "contest_id": 133880
+    },
+    "C": {
+      "title": "Number",
+      "ac": 105,
+      "submit_persons": 318,
+      "submits": 831,
+      "contest_id": 133880
+    },
+    "D": {
+      "title": "Half-plane Cover",
+      "ac": 5,
+      "submit_persons": 24,
+      "submits": 124,
+      "contest_id": 133880
+    },
+    "E": {
+      "title": "Koishi and Function",
+      "ac": 867,
+      "submit_persons": 960,
+      "submits": 1982,
+      "contest_id": 133880
+    },
+    "F": {
+      "title": "Four",
+      "ac": 2,
+      "submit_persons": 14,
+      "submits": 26,
+      "contest_id": 133880
+    },
+    "G": {
+      "title": "Bipartite Graph",
+      "ac": 0,
+      "submit_persons": 6,
+      "submits": 7,
+      "contest_id": 133880
+    },
+    "H": {
+      "title": "Count it",
+      "ac": 10,
+      "submit_persons": 21,
+      "submits": 65,
+      "contest_id": 133880
+    },
+    "I": {
+      "title": "Sequence Operation 2",
+      "ac": 621,
+      "submit_persons": 765,
+      "submits": 1711,
+      "contest_id": 133880
+    },
+    "J": {
+      "title": "Sequence（Median Version）",
+      "ac": 3,
+      "submit_persons": 249,
+      "submits": 801,
+      "contest_id": 133880
+    },
+    "K": {
+      "title": "Sequence（Mex Version）",
+      "ac": 1390,
+      "submit_persons": 1470,
+      "submits": 4781,
+      "contest_id": 133880
+    },
+    "L": {
+      "title": "Matrix",
+      "ac": 892,
+      "submit_persons": 1130,
+      "submits": 4504,
+      "contest_id": 133880
+    },
+    "M": {
+      "title": "Je t'aime encore",
+      "ac": 0,
+      "submit_persons": 4,
+      "submits": 7,
+      "contest_id": 133880
+    },
+    "N": {
+      "title": "Welcome to HIT",
+      "ac": 1530,
+      "submit_persons": 1530,
+      "submits": 1991,
+      "contest_id": 133880
+    }
+  },
+  "round06": {
+    "A": {
+      "title": "A Permutation Problem",
+      "ac": 98,
+      "submit_persons": 190,
+      "submits": 465,
+      "contest_id": 133881
+    },
+    "B": {
+      "title": "B1702FC",
+      "ac": 0,
+      "submit_persons": 63,
+      "submits": 205,
+      "contest_id": 133881
+    },
+    "C": {
+      "title": "Cutting Trees",
+      "ac": 6,
+      "submit_persons": 18,
+      "submits": 20,
+      "contest_id": 133881
+    },
+    "D": {
+      "title": "Divisibility",
+      "ac": 1108,
+      "submit_persons": 1235,
+      "submits": 3425,
+      "contest_id": 133881
+    },
+    "E": {
+      "title": "Expropriate",
+      "ac": 0,
+      "submit_persons": 37,
+      "submits": 91,
+      "contest_id": 133881
+    },
+    "F": {
+      "title": "Full Alphabet",
+      "ac": 574,
+      "submit_persons": 691,
+      "submits": 2083,
+      "contest_id": 133881
+    },
+    "G": {
+      "title": "Game on a Graph",
+      "ac": 986,
+      "submit_persons": 1101,
+      "submits": 2235,
+      "contest_id": 133881
+    },
+    "H": {
+      "title": "Hard Problem",
+      "ac": 1489,
+      "submit_persons": 1531,
+      "submits": 3617,
+      "contest_id": 133881
+    },
+    "I": {
+      "title": "Integer Function",
+      "ac": 215,
+      "submit_persons": 280,
+      "submits": 598,
+      "contest_id": 133881
+    },
+    "J": {
+      "title": "Just Add and Divide",
+      "ac": 31,
+      "submit_persons": 61,
+      "submits": 176,
+      "contest_id": 133881
+    },
+    "K": {
+      "title": "Konstruct",
+      "ac": 1,
+      "submit_persons": 13,
+      "submits": 21,
+      "contest_id": 133881
+    },
+    "L": {
+      "title": "Longest Palindromic Substring Queries",
+      "ac": 10,
+      "submit_persons": 35,
+      "submits": 90,
+      "contest_id": 133881
+    }
+  },
+  "round07": {
+    "A": {
+      "title": "Infiltrate Angel's Domain",
+      "ac": 396,
+      "submit_persons": 805,
+      "submits": 2765,
+      "contest_id": 133882
+    },
+    "B": {
+      "title": "Simple Math 5",
+      "ac": 4,
+      "submit_persons": 14,
+      "submits": 22,
+      "contest_id": 133882
+    },
+    "C": {
+      "title": "Pokémon GET daze!",
+      "ac": 83,
+      "submit_persons": 123,
+      "submits": 274,
+      "contest_id": 133882
+    },
+    "D": {
+      "title": "Tenkaichi Budōkai",
+      "ac": 293,
+      "submit_persons": 460,
+      "submits": 1111,
+      "contest_id": 133882
+    },
+    "E": {
+      "title": "The Last Delegate",
+      "ac": 3,
+      "submit_persons": 11,
+      "submits": 19,
+      "contest_id": 133882
+    },
+    "F": {
+      "title": "Ghost Hack Protocol",
+      "ac": 11,
+      "submit_persons": 29,
+      "submits": 247,
+      "contest_id": 133882
+    },
+    "G": {
+      "title": "Both of You, Dance Like You Want to Win!",
+      "ac": 1096,
+      "submit_persons": 1211,
+      "submits": 2494,
+      "contest_id": 133882
+    },
+    "H": {
+      "title": "Modulo Triples",
+      "ac": 134,
+      "submit_persons": 203,
+      "submits": 416,
+      "contest_id": 133882
+    },
+    "I": {
+      "title": "Homura's Timeline Records",
+      "ac": 63,
+      "submit_persons": 80,
+      "submits": 220,
+      "contest_id": 133882
+    },
+    "J": {
+      "title": "Echoes of the Silent Sea",
+      "ac": 2,
+      "submit_persons": 14,
+      "submits": 23,
+      "contest_id": 133882
+    },
+    "K": {
+      "title": "D-Mail Institution Codes",
+      "ac": 1386,
+      "submit_persons": 1405,
+      "submits": 1868,
+      "contest_id": 133882
+    },
+    "L": {
+      "title": "Bobo's Lucky Modulo",
+      "ac": 1357,
+      "submit_persons": 1375,
+      "submits": 1874,
+      "contest_id": 133882
+    },
+    "M": {
+      "title": "Unravel",
+      "ac": 2,
+      "submit_persons": 10,
+      "submits": 25,
+      "contest_id": 133882
+    }
+  },
+  "round08": {
+    "A": {
+      "title": "14 Minesweeper Variants",
+      "ac": 9,
+      "submit_persons": 36,
+      "submits": 146,
+      "contest_id": 133883
+    },
+    "B": {
+      "title": "Deep Finesse",
+      "ac": 1063,
+      "submit_persons": 1107,
+      "submits": 2217,
+      "contest_id": 133883
+    },
+    "C": {
+      "title": "Fraction on a Ring",
+      "ac": 42,
+      "submit_persons": 51,
+      "submits": 116,
+      "contest_id": 133883
+    },
+    "D": {
+      "title": "Sea, you & copriMe II",
+      "ac": 5,
+      "submit_persons": 14,
+      "submits": 24,
+      "contest_id": 133883
+    },
+    "E": {
+      "title": "Prefix Codes",
+      "ac": 128,
+      "submit_persons": 158,
+      "submits": 384,
+      "contest_id": 133883
+    },
+    "F": {
+      "title": "Tree shifts there",
+      "ac": 53,
+      "submit_persons": 76,
+      "submits": 177,
+      "contest_id": 133883
+    },
+    "G": {
+      "title": "Multiplication",
+      "ac": 1282,
+      "submit_persons": 1359,
+      "submits": 3123,
+      "contest_id": 133883
+    },
+    "H": {
+      "title": "It's Magic, Not a Trick!",
+      "ac": 947,
+      "submit_persons": 1115,
+      "submits": 4867,
+      "contest_id": 133883
+    },
+    "I": {
+      "title": "Bridge VI",
+      "ac": 1388,
+      "submit_persons": 1428,
+      "submits": 3487,
+      "contest_id": 133883
+    },
+    "J": {
+      "title": "Oni's Ring",
+      "ac": 6,
+      "submit_persons": 10,
+      "submits": 17,
+      "contest_id": 133883
+    },
+    "K": {
+      "title": "Al Fine II",
+      "ac": 87,
+      "submit_persons": 124,
+      "submits": 408,
+      "contest_id": 133883
+    },
+    "L": {
+      "title": "Shattered Minimum",
+      "ac": 25,
+      "submit_persons": 37,
+      "submits": 105,
+      "contest_id": 133883
+    },
+    "M": {
+      "title": "KV Cache",
+      "ac": 384,
+      "submit_persons": 531,
+      "submits": 1492,
+      "contest_id": 133883
+    }
+  },
+  "round09": {
+    "A": {
+      "title": "Another Searching Problem",
+      "ac": 68,
+      "submit_persons": 113,
+      "submits": 290,
+      "contest_id": 133884
+    },
+    "B": {
+      "title": "Bingo Game",
+      "ac": 1437,
+      "submit_persons": 1439,
+      "submits": 1701,
+      "contest_id": 133884
+    },
+    "C": {
+      "title": "Drifting Toward a Promised Sky 2",
+      "ac": 63,
+      "submit_persons": 177,
+      "submits": 729,
+      "contest_id": 133884
+    },
+    "D": {
+      "title": "Escape Root",
+      "ac": 564,
+      "submit_persons": 760,
+      "submits": 3378,
+      "contest_id": 133884
+    },
+    "E": {
+      "title": "Grand Mex 2",
+      "ac": 62,
+      "submit_persons": 92,
+      "submits": 318,
+      "contest_id": 133884
+    },
+    "F": {
+      "title": "Light the Lamp",
+      "ac": 236,
+      "submit_persons": 421,
+      "submits": 1123,
+      "contest_id": 133884
+    },
+    "G": {
+      "title": "Passing Game",
+      "ac": 3,
+      "submit_persons": 25,
+      "submits": 50,
+      "contest_id": 133884
+    },
+    "H": {
+      "title": "Set",
+      "ac": 1348,
+      "submit_persons": 1382,
+      "submits": 2409,
+      "contest_id": 133884
+    },
+    "I": {
+      "title": "Slay the Spire",
+      "ac": 1133,
+      "submit_persons": 1287,
+      "submits": 5055,
+      "contest_id": 133884
+    },
+    "J": {
+      "title": "Start to the End",
+      "ac": 2,
+      "submit_persons": 9,
+      "submits": 20,
+      "contest_id": 133884
+    },
+    "K": {
+      "title": "Tree Reflection",
+      "ac": 7,
+      "submit_persons": 17,
+      "submits": 53,
+      "contest_id": 133884
+    },
+    "L": {
+      "title": "XOR Team",
+      "ac": 86,
+      "submit_persons": 190,
+      "submits": 497,
+      "contest_id": 133884
+    }
+  },
+  "round10": {
+    "A": {
+      "title": "Natsuhikage",
+      "ac": 1130,
+      "submit_persons": 1215,
+      "submits": 3635,
+      "contest_id": 133885
+    },
+    "B": {
+      "title": "Slot Machine",
+      "ac": 461,
+      "submit_persons": 620,
+      "submits": 1360,
+      "contest_id": 133885
+    },
+    "C": {
+      "title": "Slot Machine 2",
+      "ac": 23,
+      "submit_persons": 27,
+      "submits": 39,
+      "contest_id": 133885
+    },
+    "D": {
+      "title": "Strict Majority",
+      "ac": 14,
+      "submit_persons": 26,
+      "submits": 63,
+      "contest_id": 133885
+    },
+    "E": {
+      "title": "Splendor",
+      "ac": 174,
+      "submit_persons": 369,
+      "submits": 1274,
+      "contest_id": 133885
+    },
+    "F": {
+      "title": "Occurrences",
+      "ac": 7,
+      "submit_persons": 17,
+      "submits": 55,
+      "contest_id": 133885
+    },
+    "G": {
+      "title": "Yet Another A Plus B Problem",
+      "ac": 32,
+      "submit_persons": 52,
+      "submits": 165,
+      "contest_id": 133885
+    },
+    "H": {
+      "title": "Closing the Gap... Approximately",
+      "ac": 10,
+      "submit_persons": 14,
+      "submits": 55,
+      "contest_id": 133885
+    },
+    "I": {
+      "title": "Choose a Name",
+      "ac": 47,
+      "submit_persons": 76,
+      "submits": 211,
+      "contest_id": 133885
+    },
+    "J": {
+      "title": "Joyride",
+      "ac": 144,
+      "submit_persons": 194,
+      "submits": 469,
+      "contest_id": 133885
+    },
+    "K": {
+      "title": "Team Formation",
+      "ac": 778,
+      "submit_persons": 969,
+      "submits": 2636,
+      "contest_id": 133885
+    },
+    "L": {
+      "title": "Reaper",
+      "ac": 1060,
+      "submit_persons": 1143,
+      "submits": 2984,
+      "contest_id": 133885
+    },
+    "M": {
+      "title": "Brackets",
+      "ac": 2,
+      "submit_persons": 7,
+      "submits": 12,
+      "contest_id": 133885
+    }
+  }
+}

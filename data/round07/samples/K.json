@@ -1,0 +1,6 @@
+[
+  {
+    "input": "13\nCarnegie Mellon University\nShanghai Jiao Tong University\nMoscow State University\nMississippi State University\nA Good University\nA Great University\nAncient Greece University\nNowcoder Training Center\nNowcoder Training C\nNowcoder Academy\nNowcoder\nNot A University\nNa\n",
+    "output": "CMU\nSJTU\nMoscowSU\nMississippiSU\nAGoodU\nAGreatU\nAncientGU\nNowcoderTrainingCenter\nNowcoderTrainingC\nNA\nNowcoder\nNAU\nNa\n\n子孡孧孥 嬲嬲 孯学 嬲嬵\n\n\f\n"
+  }
+]

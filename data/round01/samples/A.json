@@ -1,0 +1,6 @@
+[
+  {
+    "input": "6\nbababoyi\nbibilabu\nwodedaodun\naiyogama\nruheneng\nhehehahi\n",
+    "output": "Suspected Virus\nSuspected Virus\nWell-Being\nWell-Being\nWell-Being\nSuspected Virus\n"
+  }
+]

@@ -1,0 +1,6 @@
+[
+  {
+    "input": "3\n5\nbca a zz ab c\n4\nba b aa aba\n3\naz za m\n",
+    "output": "aabbcaczz\naaabbcazz\naaaaabczz\naaaaaabzz\naaaaaaabc\naaaaaaaab\naaaaaaaaa\naaaaaaaaa\naaaaaaaaa\naaaaaaaaa\naaababab\naaaaabab\naaaaaaab\naaaaaaaa\naaaaaaaa\naaaaaaaa\naaaaaaaa\naaaaaaaa\naaaaaaaa\nazmza\naaazm\naaaam\naaaaa\naaaaa\naaaaa\n"
+  }
+]

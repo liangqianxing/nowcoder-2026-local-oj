@@ -1,0 +1,6 @@
+[
+  {
+    "input": "\n",
+    "output": "5 4\n1 2\n1 3\n2 4\n2 5\n4 0\n5 0\n3 0\n2 3\n\n0011\n\n4 5\n1 2\n2 3\n2 4\n3 0\n4 0\n2 1\n1 2\n4 5\n\n00011\n\n2 2\n1 2\n2 0\n1 1\n\n00\n\n\n\f2026 Nowcoder Summer Multi-University Training Camp\nDay 9: cfz round, Friday, August 14, 2026\n"
+  }
+]

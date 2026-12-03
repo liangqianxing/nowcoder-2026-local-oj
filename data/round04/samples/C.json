@@ -1,0 +1,6 @@
+[
+  {
+    "input": "3 3\n3 10 2 ARA\n5 1 4 RAA\n2 2 7 AAR\n",
+    "output": "27\n"
+  }
+]
