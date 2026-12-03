@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import urllib.request
 from datetime import datetime
 from http.server import HTTPServer, BaseHTTPRequestHandler
@@ -55,6 +56,23 @@ def sync_records_to_obsidian(records: dict):
         label = f"{key}" + (f" ({title})" if title else "")
         lines.append(f"| {label} | {st} | {rec.get('updated_at', '')} | {note} |")
     OBSIDIAN_RECORD_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # Also sync checkmarks into 03-牛客多校难度分级总表.md and 04-牛客多校按算法专题分类.md
+    icon_map = {"ac": "✅", "todo": "📌", "unsolved": "⬜"}
+    for fname in ("03-牛客多校难度分级总表.md", "04-牛客多校按算法专题分类.md"):
+        fpath = OBSIDIAN_RECORD_MD.parent / fname
+        if not fpath.is_file():
+            continue
+        new_lines = []
+        for line in fpath.read_text(encoding="utf-8").splitlines():
+            m = re.search(r"\*\*R(\d{2})-([A-N])\*\*", line)
+            if m and line.startswith("|"):
+                rkey = f"round{m.group(1)}-{m.group(2)}"
+                st = records.get(rkey, {}).get("status", "unsolved")
+                icon = icon_map.get(st, "⬜")
+                line = re.sub(r"^\|\s*(?:\[\s*[xX ]?\s*\]|✅|📌|⬜)\s*\|", f"| {icon} |", line)
+            new_lines.append(line)
+        fpath.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
 
 
 def list_contests():
