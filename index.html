@@ -454,8 +454,8 @@ int main() {
             </div>
           </div>
           <div>
-            <div class="muted" style="margin-bottom:4px;">手动输入（多组用 <code>===</code> 分隔，已预填本题样例）：</div>
-            <textarea id="stdInputs" class="mono-ta" rows="2" placeholder="可选：粘贴自定义输入数据..."></textarea>
+            <div class="muted" style="margin-bottom:4px;">手动输入（可选，留空则跳过样例直接跑随机对拍，多组用 <code>===</code> 分隔）：</div>
+            <textarea id="stdInputs" class="mono-ta" rows="2" placeholder="留空即跳过样例，直接运行下方随机数据生成器对拍..."></textarea>
           </div>
           <div>
             <div class="row between" style="margin-bottom:4px;">
@@ -603,11 +603,10 @@ async function selectProblem(pidx) {
   const samples = res.samples || [];
   if (samples.length) {
     samples.forEach(s => addCase(s.input, s.output));
-    document.getElementById('stdInputs').value = samples.map(s => s.input.trim()).join('\n===\n');
   } else {
     addCase('', '');
-    document.getElementById('stdInputs').value = '';
   }
+  document.getElementById('stdInputs').value = '';
   document.getElementById('genCode').value = genRes.gen_code || '';
 }
 
